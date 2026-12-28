@@ -14,6 +14,10 @@ A minimum wage, a policy rate or a tax threshold copied into a constant goes sta
 
 The check runs on each push, on each pull request and every day at 06:50 UTC. If the first run is red, one of the example values has changed since this template was written: the log gives the current one. GitHub pauses scheduled workflows after 60 days without activity in a public repository.
 
+A call that fails (network, HTTP 429 or 5xx) warns and leaves the build green: it says nothing about the value.
+
+To keep a new decree from turning an unrelated pull request red, remove `push` and `pull_request` from the workflow: the daily run alone then goes red.
+
 In an existing project, copy `official-values.json`, `check.mjs` and the workflow.
 
 ## Find a reference code
