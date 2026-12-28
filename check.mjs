@@ -22,10 +22,11 @@ const values = JSON.parse(fs.readFileSync(new URL('official-values.json', import
 for (const [reference, value] of Object.entries(values)) {
 	const answer = await check(reference, value);
 	if (!answer) continue;
-	const { name, value: inForce, since, next, believed, cite } = answer;
-	if (believed.matches) console.log(`ok: ${name} is ${value}`);
+	const { name, value: inForce, since, previous, next, believed, cite } = answer;
+	const change = `since ${since}${previous ? `, before ${previous.value}` : ''}`;
+	if (believed.matches) console.log(`ok: ${name} is ${value} ${change}`);
 	else {
-		console.error(`::error file=official-values.json::${name} is ${inForce} since ${since}, the file says ${value} (${cite.url})`);
+		console.error(`::error file=official-values.json::${name} is ${inForce} ${change}, the file says ${value} (${cite.url})`);
 		process.exitCode = 1;
 	}
 	if (next) console.log(`    next: ${next.value} from ${next.from}`);

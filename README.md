@@ -29,7 +29,7 @@ npx -y changedon check_reference_value reference="minimum wage"
 What a red run says:
 
 ```
-Error: ECB deposit facility rate is 2.75 since 2026-12-23, the file says 2.5 (https://changedon.com/bce-taux-directeurs-dates/)
+Error: ECB deposit facility rate is 2.75 since 2026-12-23, before 2.5, the file says 2.5 (https://changedon.com/bce-taux-directeurs-dates/)
 ```
 
 ## Source
