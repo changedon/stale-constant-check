@@ -1,0 +1,21 @@
+name: official-values
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "50 6 * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  check:
+    # The schedule runs in your copy, not in the template itself.
+    if: github.event_name != 'schedule' || github.repository != 'changedon/stale-constant-check'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: node check.mjs
